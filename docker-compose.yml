@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tokengate-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tokengate
+      POSTGRES_PASSWORD: tokengate
+      POSTGRES_DB: tokengate
+    ports:
+      - "5433:5432"
+    volumes:
+      - tokengate-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  tokengate-postgres-data:
